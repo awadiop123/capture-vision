@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Studio Photo – Accueil</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <style>
+        /* HERO XXL */
+.hero-xxl {
+    height: 100vh;
+    background-image: url('proxy-image (50).jpeg')
+                center/cover no-repeat;
+    margin-top: 70px;
+    position: relative;
+}
+.hero-xxl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+}
+.hero-xxl * {
+    position: relative;
+    z-index: 2;
+}
+
+/* SERVICES */
+.service-card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    transition: .3s;
+}
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.service-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* CONTACT XXL */
+.contact-big {
+    background: url('https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f')
+                center/cover no-repeat;
+    position: relative;
+}
+.contact-big::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.70);
+}
+.contact-big * {
+    position: relative;
+    z-index: 2;
+}
+/* PORTFOLIO XXL */
+.portfolio-xxl {
+    background: #000; /* fond cinema noir */
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.portfolio-img-xl {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(255,255,255,0.1);
+    transition: transform .4s, box-shadow .4s;
+}
+
+.portfolio-img-xl:hover {
+    transform: scale(1.06);
+    box-shadow: 0 15px 40px rgba(255,255,255,0.2);
+}
+
+/* Buttons */
+.filter-btn.active {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #fff !important;
+}
+
+.filter-btn {
+    margin: 0 6px;
+    font-size: 1.1rem;
+    padding: 10px 25px;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.filter-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Smooth filtering */
+.portfolio-item {
+    transition: .4s ease-in-out;
+}
+.reservation-form {
+    border-radius: 18px;
+    padding: 40px;
+}
+
+.reservation-form input,
+.reservation-form select,
+.reservation-form textarea {
+    border-radius: 12px;
+}
+
+.reservation-form button {
+    border-radius: 12px;
+    font-size: 1.3rem;
+}
+
+
+
+    </style>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" href="#">Capture~~Vision</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO XXL -->
+<section class="hero-xxl d-flex align-items-center text-center text-white">
+    <div class="container" id="Accueil">
+        <h1 class="display-2 fw-bold mb-3">Studio de Photographie Professionnel</h1>
+        <p class="lead fs-4 mb-4">Des images qui racontent votre histoire avec élégance.</p>
+        <a href="portfolio.html" class="btn btn-light btn-lg px-5 py-3 fs-5">Voir nos réalisations</a>
+    </div>
+</section>
+
+<!-- PRÉSENTATION XXL -->
+<section class="container py-5 my-5">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="fw-bold display-5 mb-4">Un studio moderne et créatif</h2>
+            <p class="fs-5">Nous créons des portraits, reportages et shootings uniques grâce à un matériel professionnel haut de gamme.</p>
+            <p class="fs-5">Notre objectif : capturer votre personnalité, vos émotions et votre authenticité.</p>
+        </div>
+        <div class="col-md-4">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32"
+                 class="img-fluid rounded shadow-lg" alt="">
+        </div>
+    </div>
+</section>
+<!-- PORTFOLIO XXL -->
+<section id="Portfolio" class="portfolio-xxl py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold display-5 mb-5 text-white">Portfolio</h2>
+
+        <!-- Filter Buttons -->
+        <div class="text-center mb-5">
+            <button class="btn btn-light filter-btn active" data-filter="all">Tous</button>
+            <button class="btn btn-outline-light filter-btn" data-filter="portraits">Portraits</button>
+            <button class="btn btn-outline-light filter-btn" data-filter="mariage">Mariage</button>
+            <button class="btn btn-outline-light filter-btn" data-filter="mode">Mode</button>
+            <button class="btn btn-outline-light filter-btn" data-filter="evenements">Événements</button>
+        </div>
+
+        <!-- Gallery -->
+        <div class="row g-4 portfolio-gallery">
+
+            <!-- Portraits -->
+            <div class="col-md-4 portfolio-item portraits">
+                <img src="WhatsApp Image 2025-11-19 à 22.10.30_baea4e6f - Copie.jpg" class="portfolio-img-xl">
+            </div>
+            <div class="col-md-4 portfolio-item portraits">
+                <img src="c:\Users\UN-CHK\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\E46C1E3EB965BF6B9D5D3AF79D918FCE\WhatsApp Image 2025-11-19 à 22.04.51_a1152f9e.jpg" class="portfolio-img-xl">
+            </div>
+
+            <!-- Mariage -->
+            <div class="col-md-4 portfolio-item mariage">
+                <img src="c:\Users\UN-CHK\Desktop\WhatsApp Image 2025-11-19 à 22.04.58_c65e91e6.jpg" class="portfolio-img-xl">
+            </div>
+
+            <!-- Mode -->
+            <div class="col-md-4 portfolio-item mode">
+                <img src="c:\Users\UN-CHK\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\D194DC27C82E3BBEFCA3E41BD3D0CE82\WhatsApp Image 2025-11-19 à 22.26.48_07d1bdde.jpg" class="portfolio-img-xl">
+            </div>
+
+            <div class="col-md-4 portfolio-item mode">
+                <img src="c:\Users\UN-CHK\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\EF80B7219C2DB106C9A5A19BD629AF2E\WhatsApp Image 2025-11-19 à 22.26.51_aee59d90.jpg" class="portfolio-img-xl">
+            </div>
+
+            <!-- Événements -->
+            <div class="col-md-4 portfolio-item evenements">
+                <img src="c:\Users\UN-CHK\Desktop\WhatsApp Image 2025-11-19 à 22.04.57_a659582b.jpg" class="portfolio-img-xl">
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="portfolio.html" class="btn btn-outline-light btn-lg px-5 py-3 fs-4">
+                Voir plus de photos →
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- SERVICES GRAND FORMAT -->
+<section class="py-5 bg-light">
+    <div class="container" id="Service">
+        <h2 class="text-center fw-bold display-5 mb-5">Nos Services</h2>
+
+        <div class="row g-5">
+            <div class="col-md-4">
+                <div class="service-card p-4 text-center">
+                    <img src="c:\Users\UN-CHK\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\267AD0FBE88D5A7766820E5BDED90E85\WhatsApp Image 2025-11-19 à 22.04.58_ccb03fe3.jpg"
+                         class="service-img mb-4">
+                    <h4 class="fw-bold fs-3">Portraits</h4>
+                    <p class="fs-5">Capturer votre lumière et votre personnalité.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card p-4 text-center">
+                    <img src="c:\Users\UN-CHK\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\B36AECC9F2ADBE12BCE947FFDE81BAC6\WhatsApp Image 2025-11-19 à 22.04.58_e22bbc3e.jpg"
+                         class="service-img mb-4">
+                    <h4 class="fw-bold fs-3">Mode</h4>
+                    <p class="fs-5">Shooting artistique et stylisé.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="service-card p-4 text-center">
+                    <img src="c:\Users\UN-CHK\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\TempState\676F1168FEBF684FC8811E6ADD8722AD\WhatsApp Image 2025-11-19 à 22.04.57_27216576.jpg"
+                         class="service-img mb-4">
+                    <h4 class="fw-bold fs-3">Mariage</h4>
+                    <p class="fs-5">Vos moments les plus précieux, immortalisés.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION CONTACT XXL -->
+<section class="contact-big text-center text-white py-5" id="Contact">
+    <h2 class="fw-bold display-5 mb-3">Réservez votre séance photo</h2>
+    <p class="fs-4 mb-4">Portrait, mode, mariage, famille – tout est possible.</p>
+    <a href="contact.html" class="btn btn-outline-light btn-lg px-5 py-3 fs-4">Nous contacter</a>
+</section>
+<section id="reservation" class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4 display-5">Réserver une Séance Photo</h2>
+    <p class="text-center mb-5 fs-5">Remplissez le formulaire ci-dessous pour réserver votre shooting.</p>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        <form class="reservation-form p-4 rounded shadow-lg bg-white">
+
+          <!-- Nom -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Nom complet</label>
+            <input type="text" class="form-control form-control-lg" id="name" placeholder="Votre nom" required>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Email</label>
+            <input type="email" class="form-control form-control-lg" id="email" placeholder="exemple@mail.com" required>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Téléphone</label>
+            <input type="tel" class="form-control form-control-lg" id="phone" placeholder="+212..." required>
+          </div>
+
+          <!-- Date -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Date souhaitée</label>
+            <input type="date" class="form-control form-control-lg" id="date" required>
+          </div>
+
+          <!-- Choix du service -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Type de séance</label>
+            <select class="form-select form-select-lg" id="service" required>
+              <option value="" selected disabled>Choisir votre séance</option>
+              <option value="Portrait">Portrait</option>
+              <option value="Mode">Mode</option>
+              <option value="Mariage">Mariage</option>
+              <option value="Famille">Famille</option>
+              <option value="Événement">Événement</option>
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">Message</label>
+            <textarea class="form-control form-control-lg" id="message" rows="5" placeholder="Vos besoins, horaires, nombre de personnes..." required></textarea>
+          </div>
+
+          <!-- Bouton -->
+          <button type="submit" class="btn btn-dark btn-lg w-100 py-3 fw-bold" id="sendReserve">
+            Réserver maintenant
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer class="text-center py-3 bg-dark text-white fs-5">
+    © 2025 Studio Photo – Tous droits réservés.
+</footer>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+</body>
+</html>
+
+
